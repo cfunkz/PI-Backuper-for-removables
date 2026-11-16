@@ -48,8 +48,8 @@ Writing raw disks goes badly when it goes wrong, so the app is careful about it:
 - **Never your own files.** It refuses to save a backup onto the card being backed up, or to restore an image that lives on the target card.
 - **No half-restored cards.** The start of the card (partition table) is wiped first and written last. If a restore or clone is cancelled, fails, or the power goes, the card shows up as blank instead of booting into something broken.
 - **Damaged images are caught.** If the image doesn't match its `.hash.txt`, the restore stops and the partition table is never written.
-- **No half-written backups.** Backups are written to `name.partial` and renamed only once they're complete and verified. Cancel or error, and the partial file is deleted.
-- **Nothing else touches the card.** Target volumes are locked and dismounted (Windows) or unmounted (macOS, Linux). On Linux the card is opened exclusively, so nothing can mount it mid-restore.
+- **Backups.** Backups are written to `name.partial` and renamed only once they're complete and verified. Cancel or error, and the partial file is deleted.
+- **Lock.** Target volumes are locked and dismounted (Windows) or unmounted (macOS, Linux). On Linux the card is opened exclusively, so nothing can mount it mid-restore.
 - **Free space check** before a backup starts. The computer is also kept from going to sleep while a job runs.
 - **Old backups still work.** `.img`, `.img.gz` and the old `.hash.txt` files (including MD5 ones) from older versions restore and verify as before.
 
